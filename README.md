@@ -1,5 +1,5 @@
 # Ex.03 Design a Website for Server Side Processing
-## Date:
+## Date:12.11.2026
 
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
@@ -42,13 +42,63 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+```
+<html>
+    <head>
+        <title>churn calculator</title>
+        <h1 align="center">SANTHOSH KUMAR K</h1>
+        <h1 align="center">26019408</h1>
+    </head>
+    <body>
+        <h1>santhosh kumar k 26019408</h1>
+        <form method="POST">
+            {%csrf_token%}
+            <label >INITIAL CUSTOMER:</label>
+            <input type="number" name="Initialcust" value="{{Initialcust}}" ><br><br>
+            <label >PRESENT CUSTOMER:</label>
+            <input type="number" name="Presentcust" value="{{Presentcust}}"><br><br>
+            <label>churn rate</label>
+            <input type="number" name="churn_rate" value="{{churn_rate}}"><br>
+            <input type="submit" value="calculate">
+            <input type="reset">
+        </form>
+        
+    </body>
+</html>
 
+views.py
+
+
+from django.shortcuts import render
+def calculateChurnRate(request):
+    Initialcust = float(request.POST.get('Initialcust', '0'))
+    Presentcust = float(request.POST.get('Presentcust', '0'))
+    churn_rate =  ((Initialcust - Presentcust) /Initialcust )*100 if request.method == 'POST' else 0
+    print("Initialcust =",Initialcust)
+    print("Presentcust =",Presentcust)
+    print("churn_rate =",churn_rate)
+    return render(request, 'kaiapp/tyson.html',{'Initialcust': Initialcust, 'Presentcust': Presentcust, 'churn_rate': churn_rate })
+
+urls.py
+
+
+from django.contrib import admin
+from django.urls import path
+from kaiapp import views
+
+urlpatterns=[
+    path('admin/', admin.site.urls),
+    path('',views.calculateChurnRate,name='calculateChurnRate'),
+]
+
+
+```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](<Screenshot (41).png>)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](<Screenshot (40).png>)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.

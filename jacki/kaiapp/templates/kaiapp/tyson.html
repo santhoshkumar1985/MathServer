@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>churn calculator</title>
+        <h1 align="center">SANTHOSH KUMAR K</h1>
+        <h1 align="center">26019408</h1>
+    </head>
+    <body>
+        <h1>santhosh kumar k 26019408</h1>
+        <form method="POST">
+            {%csrf_token%}
+            <label >INITIAL CUSTOMER:</label>
+            <input type="number" name="Initialcust" value="{{Initialcust}}" ><br><br>
+            <label >PRESENT CUSTOMER:</label>
+            <input type="number" name="Presentcust" value="{{Presentcust}}"><br><br>
+            <label>churn rate</label>
+            <input type="number" name="churn_rate" value="{{churn_rate}}"><br>
+            <input type="submit" value="calculate">
+            <input type="reset">
+        </form>
+        
+    </body>
+</html>
